@@ -1,0 +1,583 @@
+/* Views: the @pi/ui blocks as the thread, the Preview tab and apps draw them (GenUI, Main and Apps boards). */
+
+.pier-view-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.pier-view-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.pier-view-card {
+  padding-bottom: var(--space-8);
+}
+
+.pier-view-card:not(:has(> .pier-view-head)) {
+  padding-top: var(--space-8);
+}
+
+.pier-view-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--pier-view-inset, 14px);
+  font-weight: 500;
+}
+
+.pier-view-head > :first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pier-view-aside {
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Steps: rows on a rail through 18px discs. */
+.pier-view-steps {
+  position: relative;
+}
+
+.pier-view-steps::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pier-view-inset, 14px) + 8px);
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--divider);
+}
+
+.pier-view-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 28px;
+  padding: 0 var(--pier-view-inset, 14px);
+}
+
+.pier-view-row > .pier-view-label,
+.pier-view-item > .pier-view-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pier-view-disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.pier-view-ic {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.pier-view-meta {
+  flex: none;
+  color: var(--tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pier-view-row[data-status="working"] > .pier-view-label,
+.pier-view-row[data-status="needs-you"] > .pier-view-label {
+  color: var(--ink);
+}
+
+.pier-view-row[data-status="done"] > .pier-view-label,
+.pier-view-row[data-status="failed"] > .pier-view-label {
+  color: var(--muted);
+}
+
+.pier-view-row[data-status="queued"] > .pier-view-label {
+  color: var(--tertiary);
+}
+
+.pier-view-pop {
+  display: inline-flex;
+  flex: none;
+}
+
+.pier-view-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Matrix */
+.pier-view-matrix {
+  display: grid;
+  align-items: center;
+  padding: 0 var(--pier-view-inset, 14px);
+}
+
+.pier-view-matrix > .pier-view-colhead {
+  color: var(--tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pier-view-matrix > .pier-view-corner {
+  color: var(--tertiary);
+  font-size: 12px;
+}
+
+.pier-view-matrix > .pier-view-rowhead {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pier-view-matrix > .pier-view-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+}
+
+/* Changes */
+.pier-view-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.pier-view-delta {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pier-view-delta > .pd-add {
+  color: var(--done);
+}
+
+.pier-view-delta > .pd-del {
+  color: var(--failed);
+}
+
+/* List */
+.pier-view-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: var(--size-row);
+  padding: 0 var(--pier-view-inset, 14px);
+}
+
+.pier-view-empty {
+  display: flex;
+  align-items: center;
+  height: var(--size-row);
+  padding: 0 var(--pier-view-inset, 14px);
+  color: var(--tertiary);
+}
+
+/* Bars: 36px rows in cards, panels and apps; the figure in the thread draws them compact. */
+.pier-view-bars {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pier-view-inset, 14px);
+}
+
+.pier-view-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 36px;
+  color: var(--muted);
+}
+
+.pier-view-bar > .pier-view-barlabel {
+  flex: none;
+  width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.pier-view-bar > .pier-view-track {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.pier-view-fill {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.15);
+  transform-origin: left;
+  animation: pier-view-grow 700ms var(--ease-out) both;
+}
+
+.pier-view-bar > .pier-view-value {
+  flex: none;
+  width: 56px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pier-view-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pier-view-figure .pier-view-bars {
+  gap: var(--space-6);
+}
+
+.pier-view-figure .pier-view-bar {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 56px;
+  height: 20px;
+  font-size: 12px;
+}
+
+.pier-view-figure .pier-view-bar > .pier-view-barlabel {
+  width: auto;
+}
+
+.pier-view-figure .pier-view-fill {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--switch-off);
+}
+
+.pier-view-bar[data-top] {
+  color: var(--ink);
+}
+
+.pier-view-bar[data-top] .pier-view-fill {
+  background: var(--muted);
+}
+
+.pier-view-bar[data-top] > .pier-view-value {
+  font-weight: 500;
+}
+
+/* Table */
+.pier-view-table {
+  width: calc(100% - 2 * var(--pier-view-inset, 14px));
+  margin: 0 var(--pier-view-inset, 14px);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pier-view-table th {
+  height: 28px;
+  color: var(--tertiary);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.pier-view-table td {
+  height: 28px;
+  box-shadow: var(--shadow-divider-top);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pier-view-table :is(th, td) + :is(th, td) {
+  padding-left: var(--space-12);
+}
+
+/* Stats */
+.pier-view-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-16);
+  padding: var(--space-4) var(--pier-view-inset, 14px) var(--space-4);
+}
+
+.pier-view-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pier-view-stat > .pier-view-number {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pier-view-stat > .pd-small {
+  color: var(--tertiary);
+}
+
+.pier-view-text {
+  padding: 0 var(--pier-view-inset, 14px);
+}
+
+.pier-view-text > .pd-reply {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* The figure: a titled view in the thread, its caption carrying Open in Preview and Save as app. */
+.pier-view-figure {
+  --pier-view-inset: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-16);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.pier-view-figure > figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.pier-view-figure > figcaption > .pier-view-title {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pier-view-figure > figcaption > .pier-view-subtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tertiary);
+  font-size: 12px;
+}
+
+.pier-view-section-label {
+  margin-bottom: var(--space-4);
+  font-weight: 500;
+}
+
+.pier-view-figure .pier-view-steps::before {
+  left: 8px;
+}
+
+/* The Preview tab: the view's header, then one card with a section per block. */
+.pier-view-panel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.pier-view-panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.pier-view-panel-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pier-view-sections > section {
+  padding-bottom: var(--space-8);
+  box-shadow: var(--shadow-divider);
+}
+
+.pier-view-sections > section:last-child {
+  padding-bottom: var(--space-4);
+  box-shadow: none;
+}
+
+.pier-view-sections > section:not(:has(> .pier-view-head)) {
+  padding-top: var(--space-8);
+}
+
+/* An app's page: the view at full width, its rows roomy. */
+.pier-view-page {
+  --pier-view-inset: 0px;
+  display: flex;
+  max-width: 600px;
+  flex-direction: column;
+  gap: var(--space-16);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.pier-view-page-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.pier-view-page-head > :first-child {
+  font-weight: 500;
+}
+
+.pier-view-page .pier-view-steps::before {
+  left: 8px;
+}
+
+/* Asks: a question or an approval as its own card in the thread, and the line it leaves once answered. */
+.pier-ask-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-12) var(--space-14) var(--space-14) var(--space-16);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.pier-ask-card[data-kind="permission"] {
+  padding-top: var(--space-14);
+}
+
+.pier-ask-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pier-ask-title {
+  font-weight: 500;
+}
+
+.pier-ask-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.pier-ask-choices > .pd-btn-secondary {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.pier-ask-choices > .pd-btn-secondary[aria-checked="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.pier-ask-lines {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-field);
+  background: var(--code);
+  box-shadow: var(--shadow-inset);
+  font: 400 12px / 20px var(--font-mono);
+}
+
+.pier-ask-lines > div {
+  display: flex;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.pier-ask-lines > div > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.pier-ask-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.pier-answered {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 24px;
+  color: var(--tertiary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* MCP Apps: the server's own UI, sandboxed, in a card that takes the height the app reports. */
+.pier-mcp-app {
+  overflow: hidden;
+}
+
+.pier-mcp-app > iframe {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border: 0;
+  transition: height var(--duration-fold) var(--ease-out);
+}
+
+.pier-mcp-app-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 36px;
+  padding: 0 var(--space-14);
+  box-shadow: var(--shadow-divider);
+  color: var(--tertiary);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pier-view-fill,
+  .pier-mcp-app > iframe {
+    animation-duration: 1ms;
+    transition-duration: 1ms;
+  }
+}
+
+/* A view keeps the inspector at its own width; browsers and devices widen it. */
+.pd-panel-inspector[data-tab="preview"]:has(> .pier-view-panel) {
+  width: var(--size-inspector);
+}

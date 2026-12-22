@@ -1,0 +1,93 @@
+/* The thinking button opens and closes its own room in the composer bar, so the model button slides over instead of
+   jumping. The clip lasts only as long as the animation, since a clip left behind would cut off the open menu. */
+.pier-thinking {
+  display: inline-flex;
+  flex: none;
+  min-width: 0;
+}
+.pier-thinking-in {
+  animation: pier-thinking-in var(--duration-enter) var(--ease-out) backwards;
+}
+.pier-thinking-out {
+  animation: pier-thinking-out var(--duration-exit) var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes pier-thinking-in {
+  from {
+    width: 0;
+    margin-left: calc(-1 * var(--space-4));
+    opacity: 0;
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pier-thinking-out {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    width: 0;
+    margin-left: calc(-1 * var(--space-4));
+    opacity: 0;
+    clip-path: inset(0);
+  }
+}
+
+/* The model picker: providers on the left, the highlighted one's models on the right, each pane scrolling on its own
+   inside a popover that keeps its size while the panes change. */
+.pier-menu.pier-model-picker {
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  max-height: none;
+  overflow: hidden;
+}
+.pier-model-picker-body {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.pier-model-picker-found {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pier-model-picker-providers {
+  overflow-y: auto;
+  padding-right: var(--space-4);
+  border-right: 0.5px solid var(--divider);
+}
+.pier-model-picker-provider[aria-expanded="true"] {
+  background: var(--tab-selected);
+  color: var(--ink);
+}
+.pier-model-picker-models {
+  display: grid;
+  min-height: 0;
+}
+.pier-model-picker-models > * {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+.pier-model-picker-pane {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+}
+.pier-model-picker-pane .pier-model-group > .pier-menu-label {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+.pier-pane-in {
+  animation: pd-fade 160ms var(--ease-out) both;
+}
+.pier-pane-out {
+  animation: pier-pane-out 120ms var(--ease-out) both;
+  pointer-events: none;
+}
+@keyframes pier-pane-out {
+  to {
+    opacity: 0;
+  }
+}

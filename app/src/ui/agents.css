@@ -1,0 +1,78 @@
+/* Child threads in their parent: the card of rows and the line of what they returned (Agents board). */
+.pier-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 20px;
+}
+.pier-child-status {
+  flex: none;
+  display: flex;
+  width: 14px;
+  height: 14px;
+}
+.pier-child-glyph {
+  width: 14px;
+  height: 14px;
+}
+.pier-child-name {
+  font-weight: 500;
+}
+.pier-child-line {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pier-child-model {
+  flex: none;
+  white-space: nowrap;
+}
+.pier-child-elapsed {
+  flex: none;
+  min-width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pier-child-actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-6);
+}
+.pier-returned > .pd-work > .pier-child-glyph {
+  flex: none;
+}
+.pier-returned-list {
+  margin: 0;
+  padding: var(--space-4) 0 var(--space-8) var(--space-24);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.pier-returned-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.pier-returned-name {
+  align-self: flex-start;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+.pier-returned-name:hover {
+  text-decoration: underline;
+}
+
+/* An opened child thread names its parent above its first message. */
+.pier-child-of {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.pier-child-waiting {
+  cursor: default;
+}

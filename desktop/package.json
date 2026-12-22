@@ -1,0 +1,15 @@
+{
+  "name": "@pier/desktop",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "bun build src/main.ts --target node --format esm --external electron --outdir dist && bun build src/preload.ts --target node --format cjs --external electron --outfile dist/preload.cjs",
+    "start": "bun run build && electron .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.1"
+  }
+}

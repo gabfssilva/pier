@@ -1,0 +1,112 @@
+/* The sidebar's update card and Settings · Updates, from the Sidebar and Updates boards. */
+.pier-update-card {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pier-updates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.pier-update-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding: 0 var(--space-14) 0 var(--space-16);
+}
+.pier-update-head:not(:last-child) {
+  box-shadow: var(--shadow-divider);
+}
+.pier-update-title {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+/* The trail and what replaces it take the same height, so the card doesn't jump when it folds. */
+.pier-update-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 128px;
+  padding: 6px var(--space-16) 10px;
+}
+.pier-update-trail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pier-update-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 32px;
+}
+.pier-update-rail {
+  position: absolute;
+  left: 6.5px;
+  top: 23px;
+  width: 1px;
+  height: 18px;
+  background: var(--divider);
+}
+.pier-update-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pier-update-meta {
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.pier-update-failure {
+  margin: var(--space-4) 0 0 24px;
+  color: var(--failed);
+}
+.pier-update-blocked {
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  color: var(--muted);
+}
+.pier-update-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 32px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--tertiary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-hover) ease;
+}
+.pier-update-summary:hover {
+  background: var(--wash);
+}
+.pier-update-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: 32px;
+  margin-left: 24px;
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-update-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: var(--size-row);
+  padding: 0 var(--space-14) 0 var(--space-16);
+}
+.pier-update-option ~ .pier-update-option {
+  box-shadow: var(--shadow-divider-top);
+}

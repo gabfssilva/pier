@@ -1,0 +1,471 @@
+/* Settings · Packages and Settings · MCP, from the Extensions and Bridge boards. */
+
+.pier-grow {
+  flex: 1;
+}
+.pier-code {
+  font: 12px / 20px var(--font-mono);
+}
+.pier-step {
+  width: 14px;
+  height: 14px;
+}
+.pier-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--size-control);
+  padding: 0 var(--space-4);
+  white-space: nowrap;
+}
+
+/* The source bar: the segmented choice and the search field. */
+.pier-pkg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.pier-pkg-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.pier-pkg-search {
+  width: 240px;
+  gap: var(--space-8);
+  color: var(--tertiary);
+}
+.pier-pkg-search input::placeholder {
+  color: var(--placeholder);
+}
+.pier-pkg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.pier-pkg-note {
+  margin: 0;
+  padding: var(--space-8) 2px;
+  color: var(--tertiary);
+}
+.pier-pkg-error {
+  margin: 0;
+  padding: 0 2px;
+  color: var(--failed);
+}
+
+/* Installed and pi packages: one 52px row per package, with a divider above every row but the first. */
+.pier-pkg-list > * + * {
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-pkg-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px 0 var(--space-16);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.pier-pkg-row {
+  cursor: pointer;
+  transition: background-color var(--duration-hover) ease;
+}
+button.pier-pkg-row:hover {
+  background: var(--wash);
+}
+.pier-pkg-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pier-pkg-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+.pier-pkg-name {
+  font-weight: 500;
+}
+.pier-pkg-version {
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.pier-pkg-desc {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-pkg-detail {
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px var(--space-8) var(--space-16);
+}
+.pier-pkg-none {
+  margin: 0;
+  padding: var(--space-6) 0;
+  color: var(--tertiary);
+}
+.pier-res {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-row-compact);
+}
+.pier-res-kind {
+  color: var(--tertiary);
+}
+.pier-res-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pier-pkg-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-row-compact);
+}
+.pier-pkg-source {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 12px / 16px var(--font-mono);
+  color: var(--tertiary);
+}
+
+/* A typed source offered as one action. */
+.pier-source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  margin: 0;
+  padding: 0 10px 0 var(--space-16);
+}
+.pier-source-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Claude Code and Copilot: import previews, one card per plugin. */
+.pier-plugins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.pier-plugins-head {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 2px;
+}
+.pier-market-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tertiary);
+  font: 400 13px / 20px var(--font-sans);
+  cursor: pointer;
+  transition: color var(--duration-hover) ease;
+}
+.pier-market-pick:hover,
+.pier-market-pick[aria-expanded="true"] {
+  color: var(--ink);
+}
+.pier-market-pick > .pier-busy {
+  height: 20px;
+  padding: 0;
+}
+.pier-plugin-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding: 0 10px 0 var(--space-16);
+}
+.pier-plugin-name {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.pier-plugin-version {
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.pier-plugin-market {
+  font-size: 12px;
+  color: var(--tertiary);
+}
+.pier-installed {
+  margin-right: var(--space-4);
+}
+.pier-plugin-row {
+  display: grid;
+  grid-template-columns: 104px 24px 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-row);
+  padding: 0 var(--space-16);
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-plugin-wide {
+  display: flex;
+}
+.pier-plugin-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pier-plugin-target {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.pier-plugin-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 14px;
+}
+.pier-approve {
+  margin-right: -6px;
+}
+.pier-more {
+  align-self: center;
+}
+
+/* MCP: the pier server's card and its tool table. */
+.pier-failed {
+  color: var(--failed);
+}
+.pier-bridge-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 52px;
+  padding: 0 14px 0 var(--space-16);
+}
+.pier-bridge-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pier-bridge-note {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.pier-bridge-table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+}
+.pier-bridge-table > thead,
+.pier-bridge-table > tbody {
+  display: block;
+}
+.pier-bridge-table :where(th, td) {
+  padding: 0;
+  font-weight: inherit;
+  text-align: left;
+}
+.pier-bridge-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 84px 150px;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--size-row-compact);
+  padding: 0 var(--space-16);
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-bridge-cols {
+  font-size: 12px;
+  color: var(--tertiary);
+}
+.pier-bridge-tool {
+  font: 500 12px / 20px var(--font-mono);
+}
+.pier-bridge-does {
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Servers pi uses: one 44px row per server with its exposure, opening to its state and tools. */
+.pier-mcp-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 2px var(--space-8);
+}
+.pier-mcp-label {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--tertiary);
+}
+.pier-add {
+  padding-left: var(--space-6);
+}
+.pier-servers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.pier-server-row {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-row);
+  padding: 0 7px 0 0;
+}
+.pier-server-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  align-self: stretch;
+  padding: 0 var(--space-10) 0 var(--space-16);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pier-server-name {
+  font-weight: 500;
+}
+.pier-server-tools {
+  flex: 1;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.pier-exposure {
+  width: 132px;
+}
+.pier-res > .pier-anchor {
+  justify-self: end;
+}
+
+/* Add server and Edit. */
+.pier-server-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-12) 7px var(--space-12) var(--space-16);
+}
+.pier-form-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-10);
+}
+.pier-form-row > .pd-seg,
+.pier-form-row > .pier-anchor {
+  justify-self: start;
+}
+.pier-form-top {
+  align-items: start;
+}
+.pier-form-top > .pier-res-kind {
+  padding-top: 5px;
+}
+.pier-form-mono input {
+  font: 12px / 20px var(--font-mono);
+}
+.pier-form-area {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 5px var(--space-10);
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font: 12px / 20px var(--font-mono);
+  resize: vertical;
+  outline: none;
+}
+.pier-form-area::placeholder {
+  color: var(--placeholder);
+}
+.pier-form-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+/* Recent calls: 32px rows, the newest on top. */
+.pier-calls {
+  overflow: hidden;
+}
+.pier-calls > * + * {
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-calls-none {
+  margin: 0;
+  padding: var(--space-6) var(--space-16);
+  color: var(--tertiary);
+}
+.pier-call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px 52px 156px;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--size-row-compact);
+  padding: 0 var(--space-16);
+}
+.pier-call-thread {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-call-ms {
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.pier-call-result {
+  display: flex;
+  min-width: 0;
+  font-size: 12px;
+}
+.pier-call-text {
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-call-text.pier-failed {
+  color: var(--failed);
+}

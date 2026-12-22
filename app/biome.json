@@ -1,0 +1,7 @@
+{
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!**/node_modules", "!**/dist", "!ios", "!android", "!**/.expo", "!design/icons"]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "pier",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "app",
+    "desktop",
+    "host",
+    "packages/*"
+  ],
+  "scripts": {
+    "host": "node host/src/main.ts",
+    "web": "bun --cwd app web",
+    "build:web": "bun --cwd app export:web",
+    "build:package": "bun pi-package/scripts/build.ts",
+    "desktop": "bun --cwd desktop start",
+    "release": "bun scripts/release.ts",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@effect/vitest": "4.2.1",
+    "@types/bun": "^1.4.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "trustedDependencies": [
+    "electron"
+  ]
+}

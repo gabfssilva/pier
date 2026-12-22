@@ -1,0 +1,368 @@
+/* The Preview tab of the inspector (Browser board): the inspector widens and the thread keeps 440px beside it. */
+.pd-panel-inspector {
+  transition: width var(--duration-panel) var(--ease-out);
+}
+.pd-panel-inspector[data-tab="preview"] {
+  width: calc(100% - 440px - var(--space-8));
+}
+.pd-panel-inspector[data-tab="preview"] > .pd-inspector-tabs {
+  box-shadow: inset 0 -0.5px 0 var(--divider);
+}
+
+/* The picker in the inspector's header, named for what the tab shows. */
+.pv-picker {
+  min-width: 0;
+  max-width: 280px;
+  gap: var(--space-6);
+  padding-left: var(--space-8);
+  animation: pd-fade var(--duration-enter) var(--ease-out) both;
+}
+.pv-picker > .pd-ic {
+  flex: none;
+  color: var(--muted);
+}
+.pv-picker-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-inspector-tabs > .pier-anchor:has(> .pv-picker) {
+  min-width: 0;
+  margin-right: var(--space-2);
+}
+.pv-picker-menu {
+  min-width: 240px;
+}
+
+/* What the tab shows fills it edge to edge: a toolbar where it has one, then the page or the device. */
+.pv-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: pd-fade var(--duration-enter) var(--ease-out) both;
+}
+.pv-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pv-failed {
+  color: var(--failed);
+}
+
+/* Who has control: a pill under the page, as Codex shows it. Its fold takes the space above it along when it closes. */
+.pv-lock-fold {
+  flex: none;
+}
+.pv-lock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--space-16));
+  height: 36px;
+  box-sizing: border-box;
+  margin: var(--space-10) auto var(--space-12);
+  padding: 0 var(--space-6) 0 var(--space-14);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+  animation: pd-fade var(--duration-enter) var(--ease-out) both;
+}
+.pv-lock strong {
+  font-weight: 600;
+}
+.pv-lock > .pd-btn {
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-10);
+}
+.pv-lock > .pd-badge {
+  margin-right: var(--space-4);
+}
+.pv-lock.pv-lock-error {
+  padding: 0 var(--space-14);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--failed);
+  font-size: 12px;
+}
+
+/* A browser's toolbar: back, forward, reload, the address and a new tab. */
+.pv-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--space-8);
+  box-shadow: inset 0 -0.5px 0 var(--divider);
+}
+.pv-toolbar-fold,
+.pv-tabs-fold {
+  flex: none;
+}
+.pv-address {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  box-sizing: border-box;
+  margin: 0 var(--space-6);
+  padding: 0 var(--space-10);
+  border: 0;
+  border-radius: var(--radius-button);
+  outline: none;
+  background: var(--bubble);
+  color: var(--ink);
+  font: 400 12px / 16px var(--font-sans);
+  text-align: center;
+  text-overflow: ellipsis;
+  transition:
+    background-color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
+}
+.pv-address::placeholder {
+  color: var(--tertiary);
+}
+.pv-address:not([readonly]):focus {
+  background: var(--surface);
+  box-shadow:
+    0 0 0 0.5px var(--divider),
+    0 0 0 3px var(--wash);
+  text-align: left;
+}
+.pv-address[readonly] {
+  background: transparent;
+  color: var(--muted);
+}
+
+/* The in-app browser's pages, once there is more than one. */
+.pv-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-8);
+  overflow: hidden;
+  box-shadow: inset 0 -0.5px 0 var(--divider);
+}
+.pv-tab {
+  display: flex;
+  align-items: center;
+  flex: 0 1 200px;
+  min-width: 0;
+  height: 26px;
+  border-radius: var(--radius-button);
+  transition: background-color var(--duration-hover) ease;
+}
+.pv-tab:has(> [aria-selected="true"]) {
+  background: var(--tab-selected);
+}
+.pv-tab-title {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-4) 0 var(--space-10);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 400 12px / 16px var(--font-sans);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pv-tab-title[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.pv-tab-close.pd-btn-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: var(--space-2);
+  opacity: 0;
+}
+.pv-tab > .pv-tab-close:focus-visible,
+.pv-tab:hover > .pv-tab-close,
+.pv-tab:has(> [aria-selected="true"]) > .pv-tab-close {
+  opacity: 1;
+}
+
+.pv-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  transition: opacity 300ms ease;
+}
+.pv-page[data-loading] {
+  opacity: 0.35;
+}
+.pv-page-note {
+  margin: auto;
+  padding: var(--space-16);
+  color: var(--tertiary);
+  text-align: center;
+}
+.pv-page-note.pv-failed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--failed);
+}
+
+/* Webviews live in one layer over the window; the one shown sits on its page area, the rest wait behind the app. */
+.pv-pool > .pv-webview {
+  position: fixed;
+  display: flex;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+.pv-pool > .pv-webview[data-shown] {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+}
+.pv-pool > .pv-webview[data-blocked] {
+  pointer-events: none;
+}
+
+/* The picture of a browser page or device screen. */
+.pv-frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  outline: none;
+  overflow: hidden;
+}
+.pv-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.pv-frame[data-fit="contain"] > img {
+  object-fit: contain;
+}
+.pv-frame[data-fit="cover"] > img {
+  object-fit: cover;
+}
+.pv-frame[data-interactive] {
+  cursor: default;
+}
+.pv-frame-error {
+  position: absolute;
+  left: var(--space-8);
+  right: var(--space-8);
+  bottom: var(--space-8);
+  margin: 0;
+  padding: var(--space-6) var(--space-10);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--failed);
+  font-size: 12px;
+}
+
+/* Simulators and phones, in a bezel. */
+.pv-device-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  padding: var(--space-16) var(--space-16) var(--space-12);
+}
+.pv-device {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  background: #1f1f1f;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 12px 32px -8px rgba(0, 0, 0, 0.16);
+}
+.pv-screen {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background: #000000;
+  transition: background-color 400ms ease;
+}
+.pv-island {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 50%;
+  width: 94px;
+  height: 28px;
+  margin-left: -47px;
+  border-radius: 14px;
+  background: #000000;
+  pointer-events: none;
+}
+.pv-camera {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #000000;
+  pointer-events: none;
+}
+.pv-device-caption {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: 100%;
+  height: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pv-device-caption > .pv-failed {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* What a device needs installed before it takes input, in its caption. */
+.pv-setup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.pv-setup > .pd-btn {
+  flex: none;
+}
+.pv-setup-step,
+.pv-setup-command,
+.pv-setup > .pv-failed {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pv-setup-command {
+  max-width: 240px;
+  padding: 1px var(--space-6);
+  border-radius: var(--radius-button);
+  background: rgba(0, 0, 0, 0.04);
+  font-size: 12px;
+}

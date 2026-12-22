@@ -1,0 +1,15 @@
+{
+  "name": "@pier/protocol",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./appApi": "./src/appApi.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "effect": "4.2.1"
+  }
+}

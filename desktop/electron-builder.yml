@@ -1,0 +1,28 @@
+# pier.app: a Developer ID–signed, notarized Electron app, zipped per architecture for the pi package to download.
+# `bun run release` builds it with the version of pi-package/package.json; see scripts/release.ts.
+appId: com.gabfssilva.pier
+productName: pier
+copyright: Copyright © 2026 Gabriel Francisco dos Santos Silva
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist/**
+  - package.json
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+electronVersion: 45.6.1
+artifactName: pier-${version}-mac-${arch}.${ext}
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: zip
+      arch: [arm64, x64]
+  identity: Gabriel Francisco dos Santos Silva (4G3KN44SFU)
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Notarizes with the App Store Connect API key in APPLE_API_KEY, APPLE_API_KEY_ID and APPLE_API_ISSUER, then staples.
+  notarize: true

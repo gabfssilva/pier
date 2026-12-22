@@ -1,0 +1,396 @@
+/* Search, the Inbox and the sidebar's destinations: what the DS sheet doesn't draw of the Search and Inbox boards. */
+
+/* The Search and commands palette covers the panels, not the sidebar, and sits over them at the top. */
+.pd-panels:has(> .nav-palette) {
+  position: relative;
+}
+.nav-palette {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  padding: inherit;
+}
+.nav-palette-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 248, 248, 0.6);
+}
+.nav-palette-box {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 88px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.nav-palette-dialog {
+  width: 640px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+  pointer-events: auto;
+}
+.nav-palette-field {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: var(--size-header);
+  padding: 0 var(--space-16);
+  box-shadow: var(--shadow-divider);
+  color: var(--muted);
+}
+.nav-palette-field > input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: 14px / 22px var(--font-sans);
+  color: var(--ink);
+}
+.nav-palette-list {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+/* One highlight for the selected row; it slides from row to row instead of each row lighting up. */
+.nav-palette-glow {
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  right: var(--space-6);
+  border-radius: var(--radius-track);
+  background: var(--selected);
+  transition: transform var(--duration-menu) var(--ease-out);
+}
+.nav-palette-glow[data-still] {
+  transition: none;
+}
+.nav-palette-label {
+  position: relative;
+  height: 28px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--space-10) var(--space-4);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tertiary);
+}
+.nav-palette-list > [role="group"] + [role="group"] > .nav-palette-label {
+  height: 32px;
+}
+.nav-palette-empty {
+  padding: var(--space-10) var(--space-10) var(--space-12);
+  color: var(--tertiary);
+}
+.nav-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 var(--space-10);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--duration-press) ease;
+}
+.nav-option[aria-selected="true"] {
+  color: var(--ink);
+}
+.nav-option-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-option-name {
+  flex: none;
+}
+.nav-option-quiet {
+  color: var(--tertiary);
+}
+.nav-option-code {
+  font: 12px / 20px var(--font-mono);
+  color: var(--tertiary);
+}
+.nav-option-match {
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+.nav-option-key {
+  font-size: 12px;
+  color: var(--tertiary);
+  letter-spacing: 0.04em;
+}
+.nav-palette-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  height: 40px;
+  padding: 0 var(--space-16);
+  box-shadow: var(--shadow-divider-top);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tertiary);
+}
+.nav-palette-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* The sidebar's Search field is a button that opens the palette. */
+.nav-side-search {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nav-side-search > .nav-side-search-label {
+  flex: 1;
+}
+
+/* The Inbox: the list beside the detail of the item picked. */
+.nav-inbox-tabs {
+  margin-left: var(--space-8);
+}
+.nav-inbox-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-12);
+}
+.nav-inbox-list:focus-visible {
+  outline: none;
+}
+.nav-inbox-empty {
+  padding: var(--space-12);
+  color: var(--tertiary);
+}
+.nav-inbox-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--size-row-child);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-field);
+  transition: background-color var(--duration-hover) ease;
+}
+.nav-inbox-row:hover {
+  background: var(--wash);
+}
+.nav-inbox-row[aria-current="true"] {
+  background: var(--selected);
+}
+.nav-inbox-glyph {
+  flex: none;
+  display: flex;
+  width: var(--size-icon-sm);
+  justify-content: center;
+}
+.nav-inbox-glyph > .pd-status {
+  width: var(--size-chevron);
+  height: var(--size-chevron);
+}
+.nav-inbox-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The title is the row's button; its hit area covers the whole row, under the row's own buttons. */
+.nav-inbox-hit {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-inbox-hit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-field);
+}
+.nav-inbox-detail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-inbox-woke {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--tertiary);
+}
+.nav-inbox-woke > .pd-ic {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.8;
+}
+.nav-inbox-action {
+  position: relative;
+  z-index: 1;
+}
+.nav-inbox-place {
+  flex: none;
+  width: 196px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 12px;
+  color: var(--tertiary);
+}
+.nav-inbox-place > :last-child {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-inbox-age {
+  flex: none;
+  width: 32px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.nav-inbox-badge {
+  flex: none;
+  width: 76px;
+  display: flex;
+  justify-content: flex-end;
+}
+/* A row folds away once its item is answered, after it has shown how. */
+.nav-inbox-fold {
+  overflow: hidden;
+  animation: pd-shrink 460ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+.pd-panel.nav-inbox-aside {
+  flex: none;
+  width: 380px;
+  overflow-y: auto;
+}
+.nav-inbox-aside > section {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-20);
+}
+.nav-inbox-aside h2 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.nav-inbox-note {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+.nav-inbox-kv {
+  margin-top: var(--space-16);
+  column-gap: 0;
+}
+.nav-inbox-kv dd {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-inbox-kv dd:has(> .pd-square) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.nav-inbox-link {
+  color: inherit;
+  text-decoration: none;
+}
+.nav-inbox-link:hover {
+  text-decoration: underline;
+}
+.nav-inbox-code {
+  margin-top: var(--space-12);
+  overflow: hidden;
+}
+.nav-inbox-message {
+  margin: var(--space-12) 0 0;
+  white-space: pre-wrap;
+}
+.nav-inbox-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+.nav-inbox-answer {
+  margin-top: var(--space-12);
+}
+.nav-inbox-editor {
+  margin-top: var(--space-12);
+  min-height: 96px;
+  padding: var(--space-10) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--code);
+  box-shadow: var(--shadow-inset);
+  font: 13px / 20px var(--font-sans);
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+}
+.nav-inbox-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+.nav-inbox-aside > .nav-inbox-resolved {
+  gap: var(--space-6);
+}
+.nav-inbox-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 24px;
+  color: var(--tertiary);
+}
+.nav-inbox-status > .pd-status {
+  width: var(--size-chevron);
+  height: var(--size-chevron);
+}
+.nav-inbox-status .pd-status-done path {
+  animation-delay: 120ms;
+}
+.nav-inbox-error {
+  margin: var(--space-12) 0 0;
+  color: var(--failed);
+}

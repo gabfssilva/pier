@@ -1,0 +1,19 @@
+/* An app's own page, on its own origin: white, the DS type, and room for a phone's notch. */
+html,
+body {
+  margin: 0;
+  background: var(--surface);
+}
+
+body {
+  color: var(--ink);
+  font: 13px / 20px var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: max(24px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) 24px
+    max(28px, env(safe-area-inset-left));
+}

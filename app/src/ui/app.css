@@ -1,0 +1,1100 @@
+/* What the DS sheet leaves to the app: the page frame, menus, reply prose, and the New thread and Settings · Models
+   pages, whose values come from the canvas boards. */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  overflow: hidden;
+}
+button {
+  font: inherit;
+}
+.pier-fill {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+}
+.pd-window > .pd-panels:first-child {
+  padding-left: var(--space-8);
+}
+.pier-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+.pier-desktop .pd-traffic-lights {
+  visibility: hidden;
+}
+.pier-error {
+  margin: 0 auto;
+  max-width: var(--size-column);
+  padding: 0 var(--space-14) var(--space-8);
+  color: var(--failed);
+}
+.pier-notice {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  color: var(--tertiary);
+}
+
+/* Menus: a popover of 32px options, as the folder menu on the New thread board. */
+.pier-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.pier-menu {
+  position: absolute;
+  z-index: 20;
+  min-width: 220px;
+  max-height: 360px;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+  --pier-menu-from: -4px;
+  animation: pier-menu-in var(--duration-menu) var(--ease-out) both;
+}
+.pier-menu[data-leaving] {
+  animation: pier-menu-out var(--duration-exit) var(--ease-out) both;
+  pointer-events: none;
+}
+/* A menu grows out of its trigger: from the corner nearest it, sliding away from it. */
+@keyframes pier-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pier-menu-from)) scale(0.96);
+  }
+}
+@keyframes pier-menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--pier-menu-from)) scale(0.98);
+  }
+}
+.pier-menu[data-side="below"] {
+  top: calc(100% + 6px);
+}
+.pier-menu[data-side="above"] {
+  bottom: calc(100% + 6px);
+  --pier-menu-from: 4px;
+}
+.pier-menu[data-side="below"][data-align="start"] {
+  transform-origin: top left;
+}
+.pier-menu[data-side="below"][data-align="end"] {
+  transform-origin: top right;
+}
+.pier-menu[data-side="above"][data-align="start"] {
+  transform-origin: bottom left;
+}
+.pier-menu[data-side="above"][data-align="end"] {
+  transform-origin: bottom right;
+}
+.pier-menu[data-align="end"] {
+  right: 0;
+}
+.pier-menu[data-align="start"] {
+  left: 0;
+}
+.pier-check {
+  animation: pd-swap var(--duration-enter) var(--ease-pop) both;
+}
+.pier-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 var(--space-10);
+  border: 0;
+  border-radius: var(--radius-track);
+  background: transparent;
+  color: var(--muted);
+  font: 400 13px / 20px var(--font-sans);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) ease,
+    color var(--duration-hover) ease;
+}
+.pier-menu-item:hover,
+.pier-menu-item:focus-visible {
+  background: var(--selected);
+  color: var(--ink);
+  outline: none;
+}
+.pier-menu-item[aria-checked="true"] {
+  color: var(--ink);
+}
+.pier-menu-item > .pier-menu-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-menu-item > .pier-menu-meta {
+  font-size: 12px;
+  color: var(--tertiary);
+}
+.pier-menu-label {
+  padding: var(--space-6) var(--space-10) var(--space-2);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tertiary);
+}
+.pier-menu-sep {
+  height: 0.5px;
+  border: 0;
+  margin: var(--space-4) var(--space-6);
+  background: var(--divider);
+}
+.pier-mark {
+  flex: none;
+  display: flex;
+  width: 16px;
+  justify-content: center;
+}
+
+/* pi's prose: the DS gives paragraphs; lists, headings, tables and quotes follow its type and edges. */
+.pd-reply {
+  overflow-wrap: anywhere;
+}
+.pd-reply :is(ul, ol, blockquote, table, h1, h2, h3, h4) {
+  margin: 0;
+}
+.pd-reply :is(ul, ol) {
+  padding-left: 20px;
+}
+.pd-reply li + li {
+  margin-top: var(--space-4);
+}
+.pd-reply :is(h1, h2, h3, h4) {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.pd-reply strong {
+  font-weight: 600;
+}
+.pd-reply a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--switch-off);
+  text-underline-offset: 2px;
+}
+.pd-reply blockquote {
+  padding-left: var(--space-12);
+  box-shadow: inset 1.5px 0 0 var(--border-strong);
+  color: var(--muted);
+}
+.pd-reply table {
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.pd-reply :is(th, td) {
+  padding: var(--space-6) var(--space-12) var(--space-6) 0;
+  text-align: left;
+  box-shadow: var(--shadow-divider);
+}
+.pd-reply th {
+  font-weight: 500;
+  color: var(--tertiary);
+}
+.pd-reply hr {
+  border: 0;
+  height: 0.5px;
+  margin: 0;
+  background: var(--divider);
+}
+.pier-outcome-failed {
+  margin: 0;
+  color: var(--failed);
+}
+.pier-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+.pier-thumbs .pd-thumb {
+  max-width: 240px;
+  max-height: 160px;
+  object-fit: cover;
+}
+
+/* Attachment chips in a composer, from the New thread board. */
+.pier-chips {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.pier-chips:empty {
+  display: none;
+}
+.pier-chip-in {
+  animation: pd-swap var(--duration-enter) var(--ease-pop) both;
+}
+/* A removed chip shrinks to nothing in place, so the chips after it slide over. */
+.pier-chip-out {
+  overflow: hidden;
+  animation: pier-chip-out var(--duration-exit) var(--ease-out) both;
+  pointer-events: none;
+}
+@keyframes pier-chip-out {
+  to {
+    width: 0;
+    margin-right: calc(-1 * var(--space-6));
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+.pier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 var(--space-4) 0 var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--bubble);
+}
+.pier-chip-file {
+  gap: var(--space-6);
+  padding-left: 7px;
+}
+.pier-chip-name {
+  font: 400 12px / 16px var(--font-mono);
+}
+.pier-chip-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-badge);
+  object-fit: cover;
+  background: var(--surface);
+  box-shadow: var(--shadow-hairline);
+}
+.pier-chip-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--tertiary);
+  cursor: pointer;
+}
+.pier-chip-remove:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.pier-drop {
+  position: absolute;
+  inset: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border-radius: var(--radius-field);
+  border: 1px dashed rgba(0, 0, 0, 0.3);
+  background: var(--code);
+  color: var(--muted);
+  pointer-events: none;
+}
+.pier-file-input {
+  display: none;
+}
+
+/* Thread */
+.pier-composer-dock {
+  flex: none;
+  padding: var(--space-12) var(--space-24) var(--space-16);
+}
+.pd-inspector-foot {
+  position: relative;
+}
+.pier-dialog {
+  position: absolute;
+  z-index: 20;
+  right: var(--space-12);
+  bottom: calc(100% + 6px);
+  width: 320px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-popover);
+  animation: pd-up var(--duration-enter) var(--ease-out) both;
+}
+.pier-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 88px;
+  padding: var(--space-6) var(--space-10);
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  resize: none;
+  font: 400 13px / 20px var(--font-sans);
+  color: var(--ink);
+}
+.pier-dialog textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.pier-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+.pier-ask-text {
+  margin: 0;
+  color: var(--muted);
+}
+.pier-ask-editor {
+  box-sizing: border-box;
+  width: 100%;
+  height: 120px;
+  padding: var(--space-10) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--code);
+  box-shadow: var(--shadow-inset);
+  resize: vertical;
+  font: 400 12px / 20px var(--font-mono);
+  color: var(--ink);
+}
+.pier-foot-note {
+  margin-right: auto;
+  align-self: center;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tertiary);
+}
+
+/* New thread, from the New thread board. */
+.pier-new {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 232px var(--space-24) var(--space-24);
+}
+.pier-new-col {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.pier-new-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  padding-bottom: var(--space-16);
+}
+.pier-trust {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-14) var(--space-14) var(--space-14) var(--space-16);
+}
+.pier-trust-text {
+  flex: 1;
+  min-width: 0;
+}
+.pier-trusted {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 24px;
+  padding: 0 var(--space-10);
+  color: var(--tertiary);
+}
+.pier-new-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 28px;
+  margin-bottom: var(--space-12);
+}
+.pier-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 28px;
+  padding: 0 var(--space-8) 0 var(--space-10);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--ink);
+  font: 500 13px / 20px var(--font-sans);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) ease;
+}
+.pier-picker:hover {
+  background: var(--wash);
+}
+.pier-picker[aria-expanded="true"] {
+  background: var(--selected);
+}
+.pier-picker-branch {
+  gap: var(--space-6);
+  padding: 0 var(--space-8);
+  color: var(--muted);
+  font-weight: 400;
+}
+.pier-picker-branch > .pd-mono {
+  color: var(--ink);
+  line-height: 20px;
+}
+.pier-picker > .pier-caret {
+  color: var(--tertiary);
+  stroke-width: 2;
+}
+.pier-new-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-12) var(--space-8) var(--space-14);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.pier-new-card:focus-within {
+  box-shadow: var(--shadow-card-hover);
+}
+.pier-new-input {
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.pier-new-input > .pd-composer-input {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.pier-new-status {
+  height: 20px;
+  margin-top: var(--space-8);
+  padding-left: var(--space-14);
+  font-size: 12px;
+  line-height: 20px;
+}
+/* Prompts to start from, under the New thread box. */
+.pier-new-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-top: var(--space-14);
+  padding: 0 var(--space-2);
+}
+.pier-new-example {
+  height: 28px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--muted);
+  font: 400 12px / 16px var(--font-sans);
+  cursor: pointer;
+  transition:
+    color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
+}
+.pier-new-example:hover {
+  color: var(--ink);
+  box-shadow: var(--shadow-card-hover);
+}
+.pier-new-example:nth-child(1) {
+  animation-delay: 90ms;
+}
+.pier-new-example:nth-child(2) {
+  animation-delay: 140ms;
+}
+.pier-new-example:nth-child(3) {
+  animation-delay: 190ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pier-new-example:nth-child(n) {
+    animation-delay: 0ms;
+  }
+}
+.pier-recent {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+}
+.pier-recent-label {
+  padding: 0 var(--space-10) var(--space-8);
+  color: var(--tertiary);
+}
+.pier-recent-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: 36px;
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-field);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--duration-hover) ease;
+}
+.pier-recent-row:hover {
+  background: var(--wash);
+}
+.pier-recent-age {
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Settings · Models, from the Settings board. */
+.pier-settings-page {
+  max-width: var(--size-column);
+  margin: 0 auto;
+  padding: 28px var(--space-24) var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+.pier-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px;
+}
+.pier-page-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pier-section {
+  display: flex;
+  flex-direction: column;
+}
+.pier-section-gap {
+  gap: var(--space-8);
+}
+.pier-section-gap > .pd-label {
+  padding-bottom: 0;
+}
+.pier-setting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-row);
+  padding: 0 7px 0 var(--space-16);
+}
+.pier-setting ~ .pier-setting {
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-setting > .pier-setting-name {
+  flex: 1;
+  font-weight: 500;
+}
+.pier-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 200px;
+  height: var(--size-field);
+  box-sizing: border-box;
+  padding: 0 var(--space-8) 0 var(--space-10);
+  border: 0;
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font: 400 13px / 20px var(--font-sans);
+  cursor: pointer;
+  transition: box-shadow var(--duration-hover) ease;
+}
+.pier-select:hover {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.pier-select > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.pier-auto {
+  display: flex;
+  gap: var(--space-16);
+  margin: 0 var(--space-12) var(--space-12);
+  padding: var(--space-12);
+  border-radius: var(--radius-card);
+  background: var(--tray);
+}
+.pier-auto-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0 2px var(--space-4);
+}
+.pier-rules {
+  flex: none;
+  width: 352px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pier-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1.15fr);
+  align-items: center;
+  gap: var(--space-10);
+  height: var(--size-row-compact);
+  padding: 0 var(--space-4) 0 var(--space-10);
+  border-radius: var(--radius-field);
+  color: var(--muted);
+  transition:
+    background-color var(--duration-switch) var(--ease-out),
+    box-shadow var(--duration-switch) var(--ease-out),
+    color var(--duration-switch) ease;
+}
+.pier-rule:hover,
+.pier-rule[aria-current="true"] {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+}
+.pier-route {
+  margin-top: auto;
+  padding-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+}
+.pier-route-who {
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-rule-cond {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-rule-cond .pd-mono {
+  line-height: 20px;
+}
+.pier-rule > .pd-ic {
+  color: var(--tertiary);
+  stroke-width: 1.8;
+}
+.pier-rule-target {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.pier-rule-target .pier-anchor {
+  min-width: 0;
+}
+.pier-rule-target .pier-anchor:has(> .pier-rule-level) {
+  flex: none;
+}
+.pier-rule-pick {
+  min-width: 0;
+  height: 24px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.pier-rule-pick:hover {
+  background: var(--wash);
+}
+.pier-rule-level {
+  flex: none;
+  padding-left: 2px;
+  color: var(--tertiary);
+}
+.pier-provider-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-row-child);
+  padding: 0 7px 0 var(--space-16);
+}
+.pier-provider-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pier-provider-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.pier-provider-name > .pd-strong {
+  white-space: nowrap;
+}
+.pier-provider-line {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-provider-line .pd-mono {
+  font-size: 12px;
+}
+.pier-provider-count {
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.pier-model-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--size-row);
+  padding: 0 var(--space-14) 0 var(--space-16);
+  box-shadow: var(--shadow-divider-top);
+}
+.pier-model-id {
+  flex: 1;
+  min-width: 0;
+  font: 400 12px / 20px var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-model-ctx {
+  font-size: 12px;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pier-small-providers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+.pier-small-providers:empty {
+  display: none;
+}
+.pier-small-providers > div {
+  display: grid;
+}
+.pier-small-provider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-row-child);
+  box-sizing: border-box;
+  padding: 0 var(--space-10) 0 var(--space-16);
+}
+
+/* Settled and Snoozed */
+.pier-list-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-12);
+}
+.pier-list-empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--tertiary);
+}
+
+/* Sidebar */
+:where(.pd-sidebar button.pd-nav-item) {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pier-side-projects {
+  flex: 1;
+  min-height: 0;
+}
+.pier-side-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.pier-worktree {
+  color: var(--tertiary);
+}
+.pier-desktop .pier-collapsed-head {
+  padding-left: 84px;
+}
+/* With the sidebar collapsed, the panels' top rows share a line with the native window buttons, which stay on the
+   sidebar's top row (28px) instead of the headers' center (32px). */
+.pier-desktop .pier-sidebar-slot[data-open="false"] + .pd-panels .pd-panel > :is(.pd-header, .pd-inspector-tabs) {
+  padding-bottom: var(--space-8);
+}
+.pier-menu-filter {
+  margin: 2px 2px var(--space-4);
+}
+.pd-code .pd-code-inline {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+}
+.pd-composer-card {
+  position: relative;
+}
+.pier-inspector-toggle {
+  margin-left: var(--space-4);
+}
+:where(button.pd-file) {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pier-diff-card {
+  overflow: hidden;
+}
+.pier-rail-link {
+  color: inherit;
+  text-decoration: none;
+}
+.pier-rail-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--switch-off);
+}
+.pier-new-error {
+  margin: 0;
+  color: var(--failed);
+}
+.pd-side-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: 400 13px / 20px var(--font-sans);
+  color: var(--ink);
+}
+.pd-side-search:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+ol.pd-rail {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Long titles and model names give way instead of overlapping their neighbours. */
+.pd-crumbs > * {
+  flex: none;
+}
+.pd-crumbs > .pd-header-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pier-title-input {
+  field-sizing: content;
+  min-width: 8ch;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+}
+.pd-header > .pd-branch {
+  flex: none;
+  max-width: 30%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-header > .pd-header-actions {
+  flex: none;
+}
+.pd-composer-bar > .pier-anchor:has(> .pier-shrink-pill),
+.pier-shrink-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.pier-pill-label {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+}
+.pier-pill-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Motion: the frame around the pages. The header's menus open over the content below it, which animates in its own
+   stacking context and would otherwise paint over them. */
+.pd-header {
+  position: relative;
+  z-index: 1;
+  transition:
+    padding-left var(--duration-panel) var(--ease-out),
+    padding-bottom var(--duration-panel) var(--ease-out);
+}
+.pd-inspector-tabs {
+  transition: padding-bottom var(--duration-panel) var(--ease-out);
+}
+.pier-status {
+  flex: none;
+  display: inline-flex;
+}
+/* The pinned group folds away when nothing is pinned, taking the sidebar's gap above it along. */
+.pier-side-fold {
+  transition:
+    grid-template-rows var(--duration-fold) var(--ease-out),
+    opacity 240ms ease,
+    margin-top var(--duration-fold) var(--ease-out),
+    visibility 0s linear var(--duration-fold);
+}
+.pier-side-fold[data-open="false"] {
+  margin-top: calc(-1 * var(--space-12));
+}
+/* The sidebar slides out of a slot that narrows to nothing, so the panels widen as it goes. */
+.pier-sidebar-slot {
+  flex: none;
+  display: flex;
+  width: var(--size-sidebar);
+  overflow: hidden;
+  transition: width var(--duration-panel) var(--ease-out);
+}
+.pier-sidebar-slot > .pd-sidebar {
+  transition:
+    opacity var(--duration-panel) var(--ease-out),
+    transform var(--duration-panel) var(--ease-out);
+}
+.pier-sidebar-slot[data-open="false"] {
+  width: 0;
+}
+.pier-sidebar-slot[data-open="false"] > .pd-sidebar {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+/* The inspector grows out of the thread's edge and folds back into it; its content keeps its width meanwhile. */
+.pd-panel-inspector > * {
+  min-width: var(--size-inspector);
+  box-sizing: border-box;
+}
+.pd-panel-inspector[data-motion="enter"] {
+  animation: pier-panel-in var(--duration-panel) var(--ease-out) both;
+}
+.pd-panel-inspector[data-motion="leave"] {
+  animation: pier-panel-out var(--duration-panel) var(--ease-out) both;
+  pointer-events: none;
+}
+@keyframes pier-panel-in {
+  from {
+    width: 0;
+    margin-left: calc(-1 * var(--space-8));
+    opacity: 0;
+  }
+}
+@keyframes pier-panel-out {
+  to {
+    width: 0;
+    margin-left: calc(-1 * var(--space-8));
+    opacity: 0;
+  }
+}
+.pd-inspector-body {
+  animation: pd-fade var(--duration-enter) var(--ease-out) both;
+}
+/* A page change: the panels stay put and the old page dissolves into the new one, which opens at rest
+   (ui/arrival.ts). */
+.pier-page {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  gap: var(--space-8);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-menu);
+  animation-timing-function: var(--ease-out);
+}
+.pd-window > .pier-sidebar-slot + .pd-panels {
+  transition: padding-left var(--duration-panel) var(--ease-out);
+}
+.pier-sidebar-slot[data-open="false"] + .pd-panels {
+  padding-left: var(--space-8);
+}
+/* Rows animated by Present sit one level down in their wrappers; the divider still goes between them. */
+.pd-card-list > div:not(:last-child) > .pd-row:last-child {
+  box-shadow: var(--shadow-divider);
+}
+/* The commit dialog grows out of the foot it sits on, like a menu opening upwards, and goes back into it. */
+.pier-dialog {
+  --pier-menu-from: 4px;
+  transform-origin: bottom right;
+  animation: pier-menu-in var(--duration-menu) var(--ease-out) both;
+}
+.pier-dialog[data-leaving] {
+  animation: pier-menu-out var(--duration-exit) var(--ease-out) both;
+  pointer-events: none;
+}
+.pier-diff-card {
+  animation: pd-fade var(--duration-enter) var(--ease-out) both;
+}
+.pd-file {
+  transition: background-color var(--duration-hover) ease;
+}
+/* The context ring fills as a draft or a thread grows. */
+.pier-context-fill {
+  transition: stroke-dasharray 600ms var(--ease-out);
+}

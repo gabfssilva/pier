@@ -1,0 +1,214 @@
+/* Threads: codemode scripts, pi's retries, and the notices of the Failures board. */
+
+/* Codemode */
+.pier-script-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  min-width: 0;
+  max-width: 100%;
+}
+.pier-script-label > .pd-muted {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pier-script {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-14) var(--space-14);
+  font-size: 13px;
+  line-height: 20px;
+}
+.pier-script-code {
+  box-sizing: border-box;
+  max-height: 120px;
+  overflow: auto;
+}
+.pier-fold-pill {
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-badge);
+  background: var(--bubble);
+  color: var(--tertiary);
+}
+.pier-script-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tertiary);
+}
+.pier-script-row > .pd-mono {
+  flex: none;
+}
+.pier-script-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-width: 0;
+}
+.pier-cell {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--neutral);
+  transition: background-color 240ms ease;
+}
+.pier-cell-running {
+  background: var(--working-icon);
+}
+.pier-cell-done {
+  background: var(--tertiary);
+}
+.pier-cell-failed {
+  background: var(--failed-icon);
+}
+.pier-script-note {
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tertiary);
+}
+.pier-script-note > span {
+  display: block;
+}
+.pier-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A retry's countdown: the ring empties until the attempt. */
+.pier-countdown circle {
+  fill: none;
+  stroke-width: 1.6;
+}
+.pier-countdown circle:first-child {
+  stroke: var(--neutral);
+}
+.pier-countdown circle:last-child {
+  stroke: rgba(0, 0, 0, 0.3);
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 600ms linear;
+}
+
+/* Notices */
+.pier-notice-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.pier-notice-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 28px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.pier-notice-tray {
+  min-height: var(--size-row-compact);
+  padding: 0 var(--space-4) 0 var(--space-10);
+}
+.pier-grow {
+  flex: 1;
+  min-width: 0;
+}
+.pier-failed-text {
+  color: var(--failed);
+}
+.pier-notice-card {
+  padding: var(--space-12) var(--space-14);
+}
+.pier-notice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+.pier-notice-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.pier-mono-12 {
+  font-size: 12px;
+}
+.pier-busy-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.pier-ic-14 {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.pier-ic-12 {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.pier-info {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.pier-press {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-hover) ease,
+    color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
+}
+.pier-press:disabled {
+  opacity: 1;
+}
+.pier-press:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* A thread pi runs in a terminal: the composer waits, read-only, until pier takes the thread back. */
+.pier-composer-locked {
+  opacity: 0.5;
+  transition: opacity var(--duration-enter) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pier-cell,
+  .pier-countdown circle:last-child,
+  .pier-press,
+  .pier-composer-locked {
+    transition: none;
+  }
+}
+
+/* A local model loading: the server's estimate fills the meter under the line. */
+.pier-load {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.pier-load-pct {
+  margin-left: var(--space-8);
+}
+.pier-meter {
+  display: block;
+  width: 240px;
+  height: 4px;
+  margin-left: 22px;
+  border-radius: var(--radius-full);
+  background: var(--neutral);
+  overflow: hidden;
+}
+.pier-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.3);
+  transition: width 600ms linear;
+}

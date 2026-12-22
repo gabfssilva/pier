@@ -1,0 +1,33 @@
+{
+  "name": "@gabfssilva/pier",
+  "version": "0.1.0",
+  "description": "pier, a desktop app for pi: run /pier to open it",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabfssilva/pier.git"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "files": [
+    "dist"
+  ],
+  "pi": {
+    "extensions": [
+      "./dist/extension.js"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}
